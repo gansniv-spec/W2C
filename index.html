@@ -1,14 +1,104 @@
 <!DOCTYPE html>
-<html lang="he">
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <title>W2C - הורדה</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W2C – אפליקציית Desktop</title>
+  <meta name="description" content="הורדה מהירה ובטוחה של אפליקציית W2C לשולחן העבודה." />
+  <style>
+    :root {
+      --bg1: #0f172a; /* slate-900 */
+      --bg2: #1e293b; /* slate-800 */
+      --glass: rgba(255,255,255,0.08);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #60a5fa; /* blue-400 */
+      --accent-strong: #3b82f6; /* blue-500 */
+      --border: rgba(255,255,255,0.15);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 80% -10%, #1d4ed8 0%, transparent 60%),
+        radial-gradient(1000px 600px at 10% 110%, #22d3ee 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+    .wrap { min-height: 100%; display: grid; place-items: center; padding: 32px; }
+    .card {
+      width: 100%; max-width: 980px; border-radius: 20px; padding: 40px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #22d3ee, #3b82f6);
+      box-shadow: 0 6px 18px rgba(59,130,246,0.45);
+    }
+    nav a { color: var(--muted); text-decoration: none; margin-inline: 8px; font-size: 14px; }
+    nav a:hover { color: var(--text); }
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+    @media (max-width: 900px){ .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(28px, 6vw, 44px); margin: 0 0 12px; line-height: 1.1; }
+    p.lead { margin: 0 0 18px; color: var(--muted); font-size: clamp(15px, 2.7vw, 18px); }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #fff; text-decoration: none; padding: 14px 20px; border-radius: 12px;
+      font-weight: 600; box-shadow: 0 10px 24px rgba(59,130,246,0.35);
+    }
+    .cta:hover { filter: brightness(1.05); }
+    .subcta { display:block; margin-top:10px; color: var(--muted); font-size: 14px; }
+    .mock {
+      aspect-ratio: 16/10; border-radius: 16px; border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(15,23,42,0.6), rgba(2,6,23,0.6)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 40px),
+        linear-gradient(135deg, rgba(34,211,238,0.25), rgba(59,130,246,0.25));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 10px 30px rgba(0,0,0,0.4);
+      display: grid; place-items: center; color:#cbd5e1;
+    }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+    @media (max-width: 800px){ .features { grid-template-columns: 1fr; } }
+    .feat { background: var(--glass); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .feat h3 { margin: 0 0 6px; font-size: 16px; }
+    .foot { margin-top: 30px; color: var(--muted); font-size: 13px; text-align: center; }
+  </style>
 </head>
 <body>
-  <h1>ברוך הבא ל־W2C</h1>
-  <p>האפליקציה לשולחן העבודה שלך זמינה להורדה:</p>
-  <a href="downloads/W2C-Setup.exe" download>⬇️ הורד את האפליקציה</a>
-  <p><a href="download.html">למידע נוסף</a></p>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="brand"><div class="logo" aria-hidden="true"></div><strong>W2C</strong></div>
+        <nav>
+          <a href="#features">יכולות</a>
+          <a href="download.html">הורדה</a>
+          <a href="#support">תמיכה</a>
+        </nav>
+      </header>
+      <section class="hero">
+        <div>
+          <h1>אפליקציית W2C<br/>מהירה, מאובטחת ומקצועית</h1>
+          <p class="lead">נהל את העבודה שלך ביעילות עם ממשק נקי ותמיכה מלאה ב‑Windows. מתאים לארגונים ולמשתמשים פרטיים.</p>
+          <a class="cta" href="downloads/W2C-Setup.exe" download>⬇️ הורדה ל‑Windows</a>
+          <span class="subcta">גרסה 1.0 • ~30MB • דורש Windows 10/11</span>
+        </div>
+        <div class="mock" role="img" aria-label="תצוגת מסך לדוגמה">תצוגת מסך (Mock)</div>
+      </section>
+      <section id="features" class="features">
+        <div class="feat"><h3>ביצועים</h3><p>מהירות פתיחה גבוהה ותהליכים יעילים מאחורי הקלעים.</p></div>
+        <div class="feat"><h3>אבטחה</h3><p>חתימה דיגיטלית ואימות SHA‑256 לקובץ ההתקנה.</p></div>
+        <div class="feat"><h3>פשטות</h3><p>ממשק נקי, תמיכה ב‑RTL ועדכונים קלים.</p></div>
+      </section>
+      <p id="support" class="foot">© W2C • יצירת קשר: support@example.com</p>
+    </div>
+  </div>
 </body>
 </html>
